@@ -1,0 +1,8 @@
+SYNTHETIC PARSER FIXTURE
+This file is not a measurement.
+
+total duration:       1s
+prompt eval count:    8 token(s)
+prompt eval rate:     1.50 tokens/s
+eval count:           16 token(s)
+eval rate:            2.25 tokens/s

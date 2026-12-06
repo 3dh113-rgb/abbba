@@ -1,0 +1,49 @@
+# Example kernel command-line tokens for a Linux GTT ceiling.
+# Dated 2026-12-06.
+#
+# This file is not applied by anything in this repository.
+# It is not a sysctl, and it is not a modprobe snippet.
+# On stock Ubuntu/Fedora kernels, amdgpu and ttm are often built-in, so
+# /etc/modprobe.d and sysctl.d do not set these. Put the tokens on the
+# kernel command line (GRUB or systemd-boot), then reboot.
+#
+# Current amdgpu logs say amdgpu.gttsize is deprecated and to use
+# ttm.pages_limit instead. pages_limit counts 4 KiB pages. It is a
+# ceiling the GPU may grow into, not memory reserved at boot.
+# Recompute before you copy a number:
+#   python3 scripts/gtt_pages.py 112GiB
+#
+# pages 96GiB = 25165824
+# gttsize_mib 96GiB = 98304
+# pages 112GiB = 29360128
+# gttsize_mib 112GiB = 114688
+# pages 120GiB = 31457280
+# gttsize_mib 120GiB = 122880
+#
+# Example: append ONE ceiling to the existing options line. Do not delete
+# the distro's other tokens (quiet, splash, root flags, and so on).
+# A 112 GiB ceiling, as arithmetic, is:
+#   ttm.pages_limit=29360128
+# The deprecated MiB form, if you still need to recognize it in old notes:
+#   amdgpu.gttsize=114688
+#
+# This example does not set ttm.page_pool_size. Some other guides set it
+# equal to pages_limit. Read your kernel's docs before adding it.
+# This example also does not set iommu=pt or amd_iommu=off.
+#
+# Debian/Ubuntu, after editing /etc/default/grub:
+#   sudo update-grub
+# Fedora/RHEL, the grub.cfg path depends on the install (often grub2-mkconfig).
+# systemd-boot: add the same token to the options line of the loader entry.
+#
+# After reboot, confirm what the kernel actually did:
+#   cat /sys/module/ttm/parameters/pages_limit
+#   dmesg | grep -i "GTT memory ready"
+#   python3 scripts/show_memory.py
+#
+# Firmware note (community practice, menu names differ by OEM): on Linux,
+# the UMA / dedicated framebuffer is often set to the smallest option the
+# BIOS offers (commonly 512 MB or 1 GB). A large fixed carve-out stays
+# reserved while idle. Some mini-PC firmwares do not expose the setting.
+# Windows Variable Graphics Memory is a different mechanism. A 96 GB
+# Windows reservation and a small Linux carve-out are not the same setting.

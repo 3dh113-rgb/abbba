@@ -1,0 +1,8 @@
+SYNTHETIC PARSER FIXTURE
+This file is not a measurement. The speeds exist only so the parser test has text to read.
+
+| model | size | params | backend | ngl | n_batch | test | t/s |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| synthetic-fixture | 1.00 GiB | 1.00 B | Vulkan | 99 | 512 | pp512 | 1.25 ± 0.01 |
+| synthetic-fixture | 1.00 GiB | 1.00 B | Vulkan | 99 | 512 | tg128 | 2.50 ± 0.01 |
+| synthetic-other | 2.00 GiB | 2.00 B | ROCm | 40 | 512 | tg64 | 3.5 ± 0.1 |
